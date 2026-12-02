@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نقاط البيع - شبكة واي فاي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body class="theme-brown-gold">
+  <main class="portal-shell" style="padding-top:24px;">
+    <header class="brand-header">
+      <h1 class="network-title">📍 نقاط البيع المعتمدة</h1>
+      <p class="network-subtitle">استفسار ودعم فني: 771620853 • المهندس أبي المقداد الخوخي</p>
+    </header>
+    <section id="standalone-points" class="info-grid"></section>
+    <a href="../index.html" class="primary-login-btn" style="text-decoration:none;">العودة إلى صفحة تسجيل الدخول</a>
+  </main>
+  <script src="../data/sales_points.js"></script>
+  <script>
+    document.getElementById("standalone-points").innerHTML = SALES_POINTS.map(sp => `
+      <div class="info-card">
+        <h3>${sp.name}</h3>
+        <p style="font-size:0.85rem;color:var(--accent-skyblue-soft);">${sp.area}</p>
+        <p style="font-size:0.8rem;color:var(--text-muted);">الدوام: ${sp.hours}</p>
+        <a href="tel:${sp.phone}" class="action-link-btn">📞 ${sp.phone}</a>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

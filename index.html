@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بوابة تسجيل الدخول - شبكة واي فاي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+</head>
+<body class="theme-brown-gold mode-night">
+  <!-- Canvas for Snow & Particle Effects -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Toggle Button ("زر هائهم") to reveal/hide action buttons -->
+  <button id="master-toggle-btn" class="master-toggle-btn" type="button" aria-expanded="false" aria-label="إظهار أو إخفاء الأزرار">
+    <span class="pulse-ring"></span>
+    <span class="btn-icon">⚡</span>
+    <span class="btn-label" id="master-toggle-text">إظهار الأزرار</span>
+  </button>
+
+  <!-- Collapsible Action Toolbar (Hidden initially until master-toggle-btn is clicked) -->
+  <aside id="action-toolbar" class="action-toolbar is-hidden" aria-label="شريط التحكم السريع">
+    <div class="toolbar-header">
+      <span>لوحة التحكم والأدوات</span>
+      <button id="hide-toolbar-btn" type="button" class="mini-close" title="إخفاء">✕</button>
+    </div>
+    <div class="toolbar-grid">
+      <button id="btn-cycle-theme" type="button" class="tool-btn">
+        <span class="tool-ico">🎨</span>
+        <span>تغيير اللون</span>
+      </button>
+      <button id="btn-toggle-daynight" type="button" class="tool-btn">
+        <span class="tool-ico" id="daynight-ico">☀️</span>
+        <span id="daynight-label">وضع النهار</span>
+      </button>
+      <button id="btn-toggle-snow" type="button" class="tool-btn">
+        <span class="tool-ico">❄️</span>
+        <span id="snow-label">تساقط الثلج</span>
+      </button>
+      <button id="btn-open-matches" type="button" class="tool-btn">
+        <span class="tool-ico">⚽</span>
+        <span>مباشر المباريات</span>
+      </button>
+      <button id="btn-open-quran" type="button" class="tool-btn">
+        <span class="tool-ico">📖</span>
+        <span>القرآن الكريم</span>
+      </button>
+      <button id="btn-open-developer" type="button" class="tool-btn">
+        <span class="tool-ico">🛠️</span>
+        <span>قسم المطور</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Portal Container -->
+  <main class="portal-shell">
+    <!-- Top Brand Header -->
+    <header class="brand-header">
+      <div class="logo-orb">
+        <div class="wifi-waves">
+          <span></span><span></span><span></span>
+          <i class="orb-dot"></i>
+        </div>
+      </div>
+      <h1 class="network-title" id="portal-network-name">شبكة الخوخة نت</h1>
+      <p class="network-subtitle">اتصال فائق السرعة • استقرار مستمر • دعم فني متواصل</p>
+      <div class="live-meta-bar">
+        <span id="live-date-hijri">جاري تحميل التاريخ...</span>
+        <span class="dot-sep">•</span>
+        <span id="live-clock">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- Speed Selector Bar -->
+    <section class="speed-strip" aria-label="اختيار السرعة">
+      <span class="speed-caption">اختر سرعتك:</span>
+      <div class="speed-pills" id="speed-pills">
+        <button type="button" class="speed-pill active" data-speed="2 ميجا">سرعة 2 ميجا</button>
+        <button type="button" class="speed-pill" data-speed="5 ميجا">سرعة 5 ميجا</button>
+        <button type="button" class="speed-pill" data-speed="10 ميجا">سرعة 10 ميجا</button>
+      </div>
+    </section>
+
+    <!-- Login Card (MikroTik / Hotspot Ready) -->
+    <section class="login-card" aria-label="نموذج تسجيل الدخول">
+      <form id="hotspot-login-form" action="http://10.0.0.1/login" method="POST">
+        <input type="hidden" name="dst" value="https://www.google.com" />
+        <input type="hidden" name="popup" value="true" />
+        <input type="hidden" id="selected-speed-input" name="speed_profile" value="2 ميجا" />
+
+        <div class="field-group">
+          <label for="voucher-code" class="field-label">رمز الكرت / اسم المستخدم</label>
+          <div class="input-wrap">
+            <span class="input-icon">🎟️</span>
+            <input
+              type="text"
+              id="voucher-code"
+              name="username"
+              placeholder="أدخل رمز البطاقة هنا..."
+              autocomplete="username"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="saved-cards-select" class="field-label">الكروت المحفوظة على جهازك</label>
+          <div class="input-wrap">
+            <span class="input-icon">💾</span>
+            <select id="saved-cards-select" aria-label="اختر كرت محفوظ">
+              <option value="">-- اختر كرتاً محفوظاً أو أدخل كرتاً جديداً --</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-login-btn">
+          <span>تسجيل الدخول للإنترنت</span>
+          <span class="btn-arrow">◄</span>
+        </button>
+      </form>
+
+      <div id="login-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Primary Quick Sections: Prices & Sales Points -->
+    <section class="quick-sections">
+      <button type="button" id="open-prices-btn" class="feature-card-btn">
+        <div class="fc-icon">💎</div>
+        <div class="fc-text">
+          <strong>الباقات والأسعار</strong>
+          <small>استعراض جميع الفئات والمدد والسعات</small>
+        </div>
+        <span class="fc-badge">محدث</span>
+      </button>
+
+      <button type="button" id="open-points-btn" class="feature-card-btn">
+        <div class="fc-icon">📍</div>
+        <div class="fc-text">
+          <strong>نقاط البيع المعتمدة</strong>
+          <small>أماكن شراء الكروت القريبة منك</small>
+        </div>
+        <span class="fc-badge">نقاط</span>
+      </button>
+    </section>
+
+    <!-- Live Matches Highlight Banner -->
+    <section class="matches-banner">
+      <div class="mb-info">
+        <span class="live-pill"><i class="live-dot"></i> مباشر</span>
+        <div>
+          <strong>قسم البث والمباريات المباشرة</strong>
+          <p>متابعة أحدث المباريات والروابط الرياضية لحظة بلحظة</p>
+        </div>
+      </div>
+      <button type="button" id="banner-matches-btn" class="secondary-action-btn">دخول البث</button>
+    </section>
+
+    <!-- Footer with Developer Credits & Inquiry Number -->
+    <footer class="portal-footer">
+      <div class="support-row">
+        <span>للاستفسار والدعم الفني:</span>
+        <a href="tel:771620853" class="phone-link">771620853</a>
+        <a href="https://wa.me/967771620853" target="_blank" rel="noopener" class="wa-link">واتساب</a>
+      </div>
+      <div class="dev-credit">
+        <span>تصميم وبرمجة: <strong>المهندس أبي المقداد الخوخي</strong></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal Overlay System -->
+  <div id="modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">نافذة العرض</h2>
+        <button type="button" id="close-modal-btn" class="modal-close" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/packages.js"></script>
+  <script src="data/sales_points.js"></script>
+  <script src="data/matches.js"></script>
+  <script src="data/quran_offline.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/quran.js"></script>
+  <script src="js/matches.js"></script>
+  <script src="js/developer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

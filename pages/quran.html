@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القرآن الكريم بدون إنترنت - شبكة واي فاي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/effects.css" />
+</head>
+<body class="theme-brown-gold">
+  <main class="portal-shell" style="padding-top:24px;">
+    <header class="brand-header">
+      <h1 class="network-title">📖 القرآن الكريم (بدون إنترنت)</h1>
+      <p class="network-subtitle">فهرس السور الكامل (114 سورة) • المهندس أبي المقداد الخوخي</p>
+    </header>
+    <div id="quran-box-view" class="quran-reader-box" style="display:none;"></div>
+    <section id="quran-standalone-list" style="display:flex;flex-direction:column;gap:8px;"></section>
+    <a href="../index.html" class="primary-login-btn" style="text-decoration:none;">العودة إلى صفحة تسجيل الدخول</a>
+  </main>
+  <script src="../data/quran_offline.js"></script>
+  <script>
+    const listWrap = document.getElementById("quran-standalone-list");
+    const boxView = document.getElementById("quran-box-view");
+    listWrap.innerHTML = QURAN_OFFLINE_DATA.surahs.map(s => `
+      <div class="quran-surah-item" onclick="showSurah(${s.number})">
+        <strong>${s.number}. سورة ${s.name}</strong>
+        <span style="font-size:0.8rem;color:var(--accent-skyblue-soft);">${s.type} • ${s.versesCount} آية</span>
+      </div>
+    `).join("");
+    window.showSurah = function(num) {
+      const s = QURAN_OFFLINE_DATA.surahs.find(x => x.number === num);
+      if (!s) return;
+      boxView.style.display = "block";
+      const text = s.verses.length ? s.verses.join(" • ") : `سورة ${s.name} (${s.type}) - ${s.versesCount} آية (متوفرة محلياً).`;
+      boxView.innerHTML = `<div class="basmala-heading">${QURAN_OFFLINE_DATA.basmala}</div><h3 style="color:var(--accent-yellow);margin-bottom:8px;">سورة ${s.name}</h3><p>${text}</p>`;
+      boxView.scrollIntoView({ behavior: "smooth" });
+    };
+  </script>
+</body>
+</html>

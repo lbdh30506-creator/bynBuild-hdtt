@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الباقات والأسعار - شبكة واي فاي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body class="theme-brown-gold">
+  <main class="portal-shell" style="padding-top:24px;">
+    <header class="brand-header">
+      <h1 class="network-title">💎 الباقات والأسعار</h1>
+      <p class="network-subtitle">جميع الفئات المتاحة لدى المهندس أبي المقداد الخوخي • استفسار: 771620853</p>
+    </header>
+    <section id="standalone-prices" class="info-grid"></section>
+    <a href="../index.html" class="primary-login-btn" style="text-decoration:none;">العودة إلى صفحة تسجيل الدخول</a>
+  </main>
+  <script src="../data/packages.js"></script>
+  <script>
+    document.getElementById("standalone-prices").innerHTML = WIFI_PACKAGES.map(p => `
+      <div class="info-card">
+        <h3>${p.name}</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);">السعة: ${p.quota} • الصلاحية: ${p.validity}</p>
+        <span class="price-tag">${p.price}</span>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

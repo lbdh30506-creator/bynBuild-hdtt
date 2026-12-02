@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Multi-Color Themes & Day/Night Modes
+   ========================================================================== */
+
+/* Theme 1 (Default): Brown + Gray + Light Blue + Yellow + Brown Borders */
+body.theme-brown-gold {
+  --bg-brown: #2b1d14;
+  --bg-brown-soft: #3d291c;
+  --surface-gray: #33373d;
+  --surface-gray-light: #474d56;
+  --accent-yellow: #facc15;
+  --accent-skyblue: #38bdf8;
+  --accent-skyblue-soft: #7dd3fc;
+  --border-brown: #854d0e;
+  --border-brown-bright: #b45309;
+}
+
+/* Theme 2: Sky Blue + Slate Gray + Warm Amber/Brown */
+body.theme-ocean-amber {
+  --bg-brown: #1e293b;
+  --bg-brown-soft: #273549;
+  --surface-gray: #334155;
+  --surface-gray-light: #475569;
+  --accent-yellow: #fbbf24;
+  --accent-skyblue: #38bdf8;
+  --accent-skyblue-soft: #bae6fd;
+  --border-brown: #92400e;
+  --border-brown-bright: #d97706;
+}
+
+/* Theme 3: Royal Emerald + Brown + Gold + Light Cyan */
+body.theme-emerald-gold {
+  --bg-brown: #1c241e;
+  --bg-brown-soft: #2b2118;
+  --surface-gray: #2f3836;
+  --surface-gray-light: #3f4b48;
+  --accent-yellow: #fde047;
+  --accent-skyblue: #22d3ee;
+  --accent-skyblue-soft: #a5f3fc;
+  --border-brown: #854d0e;
+  --border-brown-bright: #ca8a04;
+}
+
+/* Theme 4: Crimson & Warm Cocoa + Gray + Sky + Gold */
+body.theme-cocoa-crimson {
+  --bg-brown: #2a1714;
+  --bg-brown-soft: #3b201b;
+  --surface-gray: #363438;
+  --surface-gray-light: #4a464d;
+  --accent-yellow: #facc15;
+  --accent-skyblue: #60a5fa;
+  --accent-skyblue-soft: #bfdbfe;
+  --border-brown: #7c2d12;
+  --border-brown-bright: #b45309;
+}
+
+/* Day Mode Override (Keeps Brown borders, Yellow & Light Blue accents) */
+body.mode-day {
+  --bg-brown: #e7e2da;
+  --bg-brown-soft: #f5efe6;
+  --surface-gray: #e2e8f0;
+  --surface-gray-light: #cbd5e1;
+  --text-main: #1e1b18;
+  --text-muted: #475569;
+  --accent-yellow: #eab308;
+  --accent-skyblue: #0284c7;
+  --accent-skyblue-soft: #0369a1;
+  --border-brown: #92400e;
+  --border-brown-bright: #b45309;
+  --shadow-card: 0 10px 24px rgba(120, 53, 15, 0.14);
+}
+
+body.mode-day .input-wrap select option {
+  background: #f5efe6;
+  color: #1e1b18;
+}

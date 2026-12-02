@@ -1,0 +1,23 @@
+{
+  "portalName": "شبكة الخوخة نت",
+  "developer": "المهندس أبي المقداد الخوخي",
+  "inquiryPhone": "771620853",
+  "hotspotLoginEndpoint": "http://10.0.0.1/login",
+  "palette": [
+    "brown",
+    "gray",
+    "light-blue",
+    "yellow",
+    "brown-borders"
+  ],
+  "features": [
+    "master_toggle_button",
+    "multi_theme_switcher",
+    "day_night_mode",
+    "snowfall_canvas",
+    "prices_and_sales_points",
+    "live_matches_links",
+    "offline_quran_114_surahs",
+    "developer_section"
+  ]
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مباشر المباريات - شبكة واي فاي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+</head>
+<body class="theme-brown-gold">
+  <main class="portal-shell" style="padding-top:24px;">
+    <header class="brand-header">
+      <h1 class="network-title">⚽ مباشر المباريات</h1>
+      <p class="network-subtitle">روابط البث المباشر للمباريات • المهندس أبي المقداد الخوخي</p>
+    </header>
+    <section id="standalone-matches" class="info-grid"></section>
+    <a href="../index.html" class="primary-login-btn" style="text-decoration:none;">العودة إلى صفحة تسجيل الدخول</a>
+  </main>
+  <script src="../data/matches.js"></script>
+  <script>
+    document.getElementById("standalone-matches").innerHTML = LIVE_MATCHES.map(m => `
+      <div class="info-card">
+        <div style="font-size:0.78rem;color:var(--accent-skyblue-soft);">${m.league} • ${m.status}</div>
+        <h3>${m.home} 🆚 ${m.away}</h3>
+        <p style="font-size:0.82rem;color:var(--text-muted);">${m.time}</p>
+        <a href="${m.streamUrl}" target="_blank" rel="noopener" class="action-link-btn">مشاهدة البث المباشر</a>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
